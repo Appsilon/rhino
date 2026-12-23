@@ -569,16 +569,17 @@ test_e2e <- function(interactive = FALSE) {
 #'
 #' @export
 covr_r <- function(
-    source_files = list.files("app",
-                              pattern = "\\.[rR]$",
-                              full.names = TRUE,
-                              recursive = TRUE),
-    test_files = list.files("tests/testthat",
-                            pattern = "^test-.*\\.R",
+  source_files = list.files("app",
+                            pattern = "\\.[rR]$",
                             full.names = TRUE,
                             recursive = TRUE),
-    line_exclusions = NULL,
-    function_exclusions = NULL) {
+  test_files = list.files("tests/testthat",
+                          pattern = "^test-.*\\.R",
+                          full.names = TRUE,
+                          recursive = TRUE),
+  line_exclusions = NULL,
+  function_exclusions = NULL
+) {
 
   withr::with_file("box_loader.R", {
     module_list <- sub(
